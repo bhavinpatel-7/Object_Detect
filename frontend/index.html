@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload & Detect — Roboflow Workflow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Upload image & detect objects</h1>
+    <span id="status" class="status">Checking…</span>
+  </header>
+
+  <main class="main">
+    <section class="upload-section">
+      <div id="drop-zone" class="drop-zone">
+        <p class="drop-text">Drop image here or click to choose</p>
+        <input type="file" id="file-input" accept="image/*" hidden />
+      </div>
+      <div id="preview-area" class="preview-area hidden">
+        <div class="preview-head">
+          <span>Preview</span>
+          <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
+        </div>
+        <canvas id="preview-canvas"></canvas>
+        <p id="image-meta" class="meta"></p>
+        <div class="ref-cm">
+          <label>Real-world size (width × height in cm). Dimensions shown in cm.</label>
+          <div class="ref-inputs">
+            <span>Width <input type="number" id="ref-width-cm" min="0" step="0.1" placeholder="100" value="100" /> cm</span>
+            <span>Height <input type="number" id="ref-height-cm" min="0" step="0.1" placeholder="100" value="100" /> cm</span>
+          </div>
+        </div>
+        <button type="button" id="detect-btn" class="btn-primary">
+          <span id="btn-label">Detect objects</span>
+          <span id="btn-spinner" class="spinner hidden"></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+      <h2>Results</h2>
+      <div class="stats">
+        <span id="stat-count">0</span> objects
+        <span id="stat-time" class="muted">—</span> ms
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="result-canvas"></canvas>
+        <div id="no-results" class="no-results hidden">No objects detected</div>
+      </div>
+      <div id="pred-cards" class="pred-cards"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>

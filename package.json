@@ -1,0 +1,8 @@
+{
+  "name": "bus-detect",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npx serve frontend -l 5500",
+    "dev:backend": "cd backend && ./venv/bin/python app.py"
+  }
+}
